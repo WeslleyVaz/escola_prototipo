@@ -32,7 +32,7 @@ Route::view('/relatorios', 'relatorios')->name('relatorios');
 
 // login inspetoras//
 Route::redirect('/login_teste', '/login-inspetoras')->name('login_teste');
-Route::get('/dashboard-inspetoras', [DashboardInspetorasController::class, 'index_inspetora'])->middleware(LogadoWebMiddleware::class)->name('dashboard-inspetoras');
+Route::get('/dashboard-inspetoras', [DashboardInspetorasController::class, 'mostar_dashboard'])->middleware(LogadoWebMiddleware::class)->name('dashboard-inspetoras');
 
 // login gestao//
 Route::get('/dashboard-coordenacao', [DashboardGestaoController::class, 'index_gestao'])->middleware(LogadoGestaoMiddleware::class)->name('dashboard-coordenacao');

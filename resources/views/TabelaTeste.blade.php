@@ -16,6 +16,7 @@
       <th scope="col">Turma</th>
       <th scope="col">imagem</th>
       <th scope="col">Numero do responsavel</th>
+      <th scope="col">ações</th>
     </tr>
   </thead>
 @foreach ($dados as $d)
@@ -31,6 +32,9 @@
           @endif
         </td>
         <td>{{ $d['numero_responsavel'] }}</td>
+        <td>
+          <a href="#" class="btn btn-primary">Editar</a>
+          <a onclick="deletar_aluno({{ $d['id'] }})" class="btn btn-danger">Excluir</a>
 
     </tr>
   </tbody>

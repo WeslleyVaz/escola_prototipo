@@ -12,11 +12,4 @@ class DashboardGestaoController
 
         return view('dashboard-coordenacao')->with('gestao', $gestao);
     }
-
-    public function mostar_dashboard(Request $request)
-    {
-        $inspetora = $request->inspetora;
-
-        return view('dashboard-inspetoras')->with('inspetora', $inspetora);
-    }
 }

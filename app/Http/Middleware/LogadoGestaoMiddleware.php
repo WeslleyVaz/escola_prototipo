@@ -20,14 +20,14 @@ class LogadoGestaoMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(cookie::has('gestao_id') && Cookie::has('token_gestao')) {
+        if(cookie::has('gestao_id') && Cookie::has('token')) {
             $gestao_id = Cookie::get('gestao_id');
-            $token_gestao = Cookie::get('token_gestao');
-            $token_gestao = GestaoToken::where('gestao_id',$gestao_id)
-            ->where('token_gestao',$token_gestao)
+            $token = Cookie::get('token');
+            $gestao_token = GestaoToken::where('gestao_id',$gestao_id)
+            ->where('token',$token)
             ->where('valido_ate','>',Carbon::now())
             ->first();
-            if($token_gestao){
+            if($token){
                 $gestao = Gestao::find($gestao_id);
                 $request->gestao = $gestao;
 
@@ -36,11 +36,20 @@ class LogadoGestaoMiddleware
             }else{
 
         Cookie::forget('gestao_token');
-        Cookie::forget('token_gestao');
+        Cookie::forget('token');
         Cookie::forget('gestao_id');
 
         return redirect()->route('login-gestao');
         }
+    
+    }else{
+
+    Cookie::forget('gestao_token');
+    Cookie::forget('token_gestao');
+    Cookie::forget('gestao_id');
+
+    return redirect()->route('login-gestao');
+
     }
 }
 }

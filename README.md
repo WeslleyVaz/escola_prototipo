@@ -1,58 +1,216 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏫 Sistema Escolar — SENAI Tatuí
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📌 Sobre o projeto
 
-## About Laravel
+O **Sistema Escolar** é uma aplicação web desenvolvida para auxiliar no gerenciamento de informações escolares, facilitando o trabalho das inspetoras, cuidadoras e equipe de coordenação.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O sistema tem como finalidade digitalizar o registro de ocorrências envolvendo alunos, organizar informações e facilitar o acompanhamento da rotina escolar, reduzindo a utilização de registros em papel.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🎯 Objetivo do projeto
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Desenvolver uma plataforma centralizada para facilitar o controle e o gerenciamento das atividades escolares.
 
-## Learning Laravel
+### Principais objetivos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Organizar o cadastro e gerenciamento de alunos.
+- Permitir o acesso individual de inspetoras e coordenação.
+- Registrar e consultar ocorrências escolares.
+- Controlar registros de saídas antecipadas.
+- Facilitar o acompanhamento das informações dos alunos.
+- Disponibilizar relatórios para auxiliar a coordenação.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🚀 Tecnologias utilizadas
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **PHP 8.3+** — Linguagem de programação.
+- **Laravel 13** — Framework de desenvolvimento backend.
+- **MySQL** — Banco de dados relacional.
+- **HTML5** — Estrutura das páginas.
+- **CSS3** — Estilização.
+- **JavaScript / jQuery** — Interatividade e requisições.
+- **Bootstrap 5** — Framework de interface.
+- **AJAX** — Comunicação assíncrona.
+- **SweetAlert2** — Exibição de alertas e notificações.
+- **Vite** — Gerenciamento de recursos frontend.
+- **Git e GitHub** — Controle de versão.
 
-## Agentic Development
+## 📲 Funcionalidades
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 🔐 Autenticação
+
+- Login de inspetoras.
+- Login da equipe de gestão.
+- Validação de credenciais.
+- Controle de acesso por middleware.
+- Gerenciamento de autenticação por tokens e cookies.
+
+### 👨‍🎓 Gerenciamento de alunos
+
+- Cadastro de alunos.
+- Consulta de informações.
+- Organização dos registros escolares.
+- Controle de acesso ao gerenciamento.
+
+### 📋 Gerenciamento de ocorrências
+
+- Registro de ocorrências envolvendo alunos.
+- Identificação do aluno envolvido.
+- Identificação da inspetora responsável.
+- Descrição do procedimento realizado.
+- Consulta e acompanhamento de ocorrências.
+- Visualização dos detalhes dos registros.
+
+### 🕒 Saídas antecipadas
+
+- Registro de saídas antecipadas.
+- Consulta dos registros.
+- Acompanhamento das informações para a coordenação.
+
+### 📊 Gestão e relatórios
+
+- Dashboard da coordenação.
+- Dashboard das inspetoras.
+- Consulta de informações escolares.
+- Acompanhamento de ocorrências.
+- Relatórios para auxiliar a gestão escolar.
+
+## ⚙️ Como executar o projeto
+
+### 1. Clonar o repositório
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/WeslleyVaz/escola_prototipo.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Acessar a pasta
 
-## Contributing
+```bash
+cd escola_prototipo
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Instalar as dependências PHP
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Instalar as dependências JavaScript
 
-## Security Vulnerabilities
+```bash
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Configurar o arquivo de ambiente
 
-## License
+Crie o arquivo `.env` a partir do `.env.example`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cp .env.example .env
+```
+
+Configure as informações de conexão com o banco de dados no arquivo `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sistema_escolar_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 6. Gerar a chave da aplicação
+
+```bash
+php artisan key:generate
+```
+
+### 7. Executar as migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Compilar os arquivos frontend
+
+```bash
+npm run build
+```
+
+### 9. Iniciar o servidor
+
+```bash
+php artisan serve
+```
+
+A aplicação estará disponível em:
+
+`http://127.0.0.1:8000`
+
+Durante o desenvolvimento, também é possível utilizar:
+
+```bash
+npm run build
+```
+
+## 📂 Estrutura do projeto
+
+```text
+escola_prototipo/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   └── Models/
+│
+├── bootstrap/
+│
+├── config/
+│
+├── database/
+│   ├── migrations/
+│   ├── factories/
+│   └── seeders/
+│
+├── public/
+│
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+│
+├── routes/
+│   └── web.php
+│
+├── storage/
+│
+├── tests/
+│
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+└── README.md
+```
+
+## 🔒 Controle de acesso
+
+O sistema possui diferentes níveis de acesso, organizados de acordo com as responsabilidades de cada usuário.
+
+- **Inspetoras:** acesso às funcionalidades relacionadas ao acompanhamento dos alunos e registro de ocorrências.
+- **Coordenação/Gestão:** acesso ao gerenciamento de alunos, inspetoras e informações administrativas.
+
+O controle de acesso é realizado por meio de autenticação e middlewares desenvolvidos no Laravel.
+
+## 📄 Documentação do projeto
+
+- 💻 **Repositório GitHub:** [https://github.com/WeslleyVaz/escola_prototipo](https://github.com/WeslleyVaz/escola_prototipo)
+- 🎨 **Protótipo Figma:** [https://www.figma.com/design/qX3rTrhzFYRPYP27jifT37/prototipo?node-id=0-1&t=8TP6hCnyPuFWZfsA-1]
+- 📋 **Gerenciamento Trello:** [https://trello.com/b/ROOnz7fb/trello-123](https://trello.com/b/ROOnz7fb/trello-123)
+- 🔌 **Documentação da API:** [https://documenter.getpostman.com/view/58957242/2sBYHSyLik]
+
+## 👨‍💻 Desenvolvedor
+
+**Weslley Diogo de Oliveira Vaz**
+
+Projeto acadêmico desenvolvido no SENAI — Tatuí/SP, 2026.

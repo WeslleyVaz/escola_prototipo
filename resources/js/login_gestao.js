@@ -1,6 +1,5 @@
 $(document).ready(function() {
-    $('#login-gestao').submit(function(event) {
-        event.preventDefault();
+    $('#btnentrargestao').click(function() {
 
         var cpf = $('#cpf-gestao').val();
         var senha = $('#senha-gestao').val();
@@ -24,32 +23,39 @@ $(document).ready(function() {
         }
 
         $.ajax({
-            url: '/api/Login_gestao',
-            type: 'POST',
+
+            url: "../api/Login_gestao",
+            method: "POST",
             data: {
-                cpf: cpf,
-                senha: senha
+                cpf: $('#cpf-gestao').val(),
+                senha: $('#senha-gastao').val()
             },
-            success: function(response) {
-                if(response.erro === 'n') {
-                    $.cookie('token_gestao', response.token, { expires: 7, path: '/' });
-                    $.cookie('gestao_id', response.gestao.id, { expires: 7, path: '/' });
-                    window.location.href = '/dashboard-coordenacao';
+            sucess: function (response) {  
+                console.log(response);
+                if (response.erro == 'n') {
+
+                    $.Cookie('token_gestao', response.token_gestao,{expires:7});
+                    $.Cookie('gestao_id', response.gestao_id,{expires:7});
+
+                    Swal.fire({
+                        icon: 'sucess',
+                        title: 'Sucesso!',
+                        text: 'Login realizado com sucesso!'
+                    });
+
+                    setTimeout(function() {
+                        window.location.href = "../dashboard-coordenacao";
+                    }, 3000);
+                
                 } else {
                     Swal.fire({
                         icon: 'error',
-                        title: 'Erro',
-                        text: response.message,
+                        title: 'Erro!',
+                        text: 'Não foi possível realizar o login. Tente novamente.'
                     });
                 }
-            },
-            error: function(response) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Erro',
-                    text: response.responseJSON?.message || 'Não foi possível realizar o login. Tente novamente.',
-                });
             }
-        });
+            
+        })
     });
 });

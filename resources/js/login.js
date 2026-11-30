@@ -1,9 +1,8 @@
 $(document).ready(function() {
-    $('#login-inspetoras').submit(function(event) {
-        event.preventDefault();
+    $('#btnentrarinspetora').click(function() {
 
-        var cpf = $('#cpf-inspetora').val();
-        var senha = $('#senha-inspetora').val();
+        var cpf = $('#cpf').val();
+        var senha = $('#senha').val();
 
         if(cpf === '' || senha === '') {
             Swal.fire({
@@ -27,72 +26,36 @@ $(document).ready(function() {
             url: '/api/login_inspetoras',
             type: 'POST',
             data: {
-                cpf: cpf,
-                senha: senha
+                cpf: $('#cpf').val(),
+                senha: $("#senha").val()
             },
             success: function(response) {
+                console.log(response);
                 if(response.erro === 'n') {
-                    $.cookie('inspetora_token', response.token, { expires: 7, path: '/' });
-                    $.cookie('inspetoras_id', response.inspetora.id, { expires: 7, path: '/' });
-                    window.location.href = '/dashboard-inspetoras';
-                } else {
+
+                    $.cookie('inspetora_token', response.token, { expires: 7 });
+                    $.cookie('inspetoras_id', response.inspetora.id, { expires: 7 });
+                    
+
                     Swal.fire({
-                        icon: 'error',
-                        title: 'Erro',
-                        text: response.message,
+                        icon: 'sucess',
+                        title: 'Sucesso!',
+                        text: 'Login realizado com sucesso'
                     });
-                }
-            },
-            error: function(response) {
+
+                    setTimeout(function () { 
+                        window.location.href = '../dashboard-inspetoras';
+                     }, 3000);
+
+                } else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Erro',
-                    text: response.responseJSON?.message || 'Não foi possível realizar o login. Tente novamente.',
+                    text: 'Não foi possível realizar o login. Tente novamente.',
                 });
-            }
-        });
-    });
-
-    $('#login-gestao').submit(function(event) {
-        event.preventDefault();
-
-        const cpf = $('#cpf-gestao').val();
-        const senha = $('#senha-gestao').val();
-
-        if (!cpf || !senha) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Erro',
-                text: 'Preencha o CPF e a senha.',
-            });
-            return;
-        }
-
-        $.ajax({
-            url: '/api/login_gestao',
-            type: 'POST',
-            data: { cpf, senha },
-            success: function(response) {
-                if (response.erro === 'n') {
-                    $.cookie('gestao_token', response.token, { expires: 7, path: '/' });
-                    $.cookie('gestao_id', response.gestao.id, { expires: 7, path: '/' });
-                    window.location.href = '/dashboard-coordenacao';
-                    return;
                 }
-
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Não foi possível entrar',
-                    text: response.message,
-                });
-            },
-            error: function(response) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Erro',
-                    text: response.responseJSON?.message || 'Não foi possível realizar o login. Tente novamente.',
-                });
             }
         });
     });
-});
+    });
+    
