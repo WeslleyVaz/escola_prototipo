@@ -45,7 +45,7 @@ class LogadoGestaoMiddleware
     }else{
 
     Cookie::forget('gestao_token');
-    Cookie::forget('token_gestao');
+    Cookie::forget('token');
     Cookie::forget('gestao_id');
 
     return redirect()->route('login-gestao');

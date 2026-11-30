@@ -8,22 +8,16 @@
 @section('role-initial', 'C')
 
 @section('content')
-    @php
-        $monthlyOccurrences = [
-            ['Abr', 40], ['Mai', 57], ['Jun', 48], ['Jul', 70], ['Ago', 62], ['Set', 77],
-        ];
-    @endphp
-
-    <div class="section-intro">
-        <h2>Visão geral</h2>
-        <p>Acompanhe os registros e as atividades escolares.</p>
-    </div>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
-    @vite(['resources/js/login.js'])
+
+    <div class="section-intro">
+        <h2>Visão geral</h2>
+        <p>Acompanhe os registros e as atividades escolares.</p>
+    </div>
 
     @if($gestao)
         <a class="btn btn-soft-red" href="{{ route('relatorios') }}">Ver relatórios <i class="bi bi-arrow-right"></i></a>
@@ -78,4 +72,6 @@
             <p>Use os atalhos para consultar os registros e acompanhar os indicadores da escola.</p>
         </article>
     </section>
+
+        @vite(['resources/js/login.js'])
 @endsection

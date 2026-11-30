@@ -65,6 +65,8 @@ class gestaoController
                     'token' => $token,
                 ], 200);
 
+                
+
             } else {
                 return response()->json(['message' => 'Senha incorreta!', 'erro' => 's'], 200);
             }

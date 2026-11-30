@@ -39,7 +39,6 @@ Route::delete('/deletar_aluno', [AlunoController::class, 'deletar_aluno']);
 
 // gestao
 Route::post('/salvar_gestao', [gestaoController::class, 'salvar_gestao']);
-Route::post('/login_gestao', [gestaoController::class, 'login_gestao']);
 Route::get('/listar_gestao', [gestaoController::class, 'listar_gestao']);
 Route::delete('/logout_gestao', [gestaoController::class, 'logout_gestao'])->middleware(LoginGestaoApiMiddleware::class);
 
@@ -51,3 +50,4 @@ Route::post('/login_inspetoras', [inspetoraController::class, 'login_inspetoras'
 
 // login_oficial gestao
 Route::post('/Login_gestao', [gestaoController::class, 'Login_gestao']);
+

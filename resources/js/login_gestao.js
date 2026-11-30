@@ -28,24 +28,24 @@ $(document).ready(function() {
             method: "POST",
             data: {
                 cpf: $('#cpf-gestao').val(),
-                senha: $('#senha-gastao').val()
+                senha: $('#senha-gestao').val()
             },
-            sucess: function (response) {  
+            success: function (response) {  
                 console.log(response);
                 if (response.erro == 'n') {
 
-                    $.Cookie('token_gestao', response.token_gestao,{expires:7});
-                    $.Cookie('gestao_id', response.gestao_id,{expires:7});
+                    $.cookie('token_gestao', response.token_gestao,{expires:7});
+                    $.cookie('gestao_id', response.gestao_id,{expires:7});
 
                     Swal.fire({
-                        icon: 'sucess',
+                        icon: 'success',
                         title: 'Sucesso!',
                         text: 'Login realizado com sucesso!'
                     });
-
+                    console.log("Cheguei aqui");
                     setTimeout(function() {
                         window.location.href = "../dashboard-coordenacao";
-                    }, 3000);
+                    }, 20000);
                 
                 } else {
                     Swal.fire({
