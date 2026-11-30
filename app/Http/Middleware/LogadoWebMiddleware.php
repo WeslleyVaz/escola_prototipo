@@ -27,7 +27,7 @@ class LogadoWebMiddleware
                 ->where('valido_ate', '>', Carbon::now())
                 ->first();
             if ($token_inspetora) {
-                $inspetoras = inspetoras::find($inspetoras_id);
+                $inspetoras = Inspetoras::find($inspetoras_id);
                 $request->inspetoras = $inspetoras;
 
                 return $next($request);

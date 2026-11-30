@@ -27,7 +27,7 @@ class LogadoGestaoMiddleware
             ->where('token',$token)
             ->where('valido_ate','>',Carbon::now())
             ->first();
-            if($token){
+            if($gestao_token){
                 $gestao = Gestao::find($gestao_id);
                 $request->gestao = $gestao;
 

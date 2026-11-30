@@ -73,5 +73,5 @@
         </article>
     </section>
 
-        @vite(['resources/js/login.js'])
+        @vite(['resources/js/login_gestao.js'])
 @endsection
