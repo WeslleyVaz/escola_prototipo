@@ -45,7 +45,7 @@ $(document).ready(function() {
                     console.log("Cheguei aqui");
                     setTimeout(function() {
                         window.location.href = "../dashboard-coordenacao";
-                    }, 20000);
+                    }, 5000);
                 
                 } else {
                     Swal.fire({
