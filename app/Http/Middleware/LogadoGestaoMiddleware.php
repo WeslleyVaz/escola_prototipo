@@ -27,7 +27,7 @@ class LogadoGestaoMiddleware
             $gestao_token = GestaoToken::where('gestao_id', $gestao_id)
                 ->where('valido_ate', '>', Carbon::now())
                 ->get()
-                ->first(fn (GestaoToken $gestaoToken): bool => Hash::check($token_gestao, $gestaoToken->token_gestao));
+                ->first(fn (GestaoToken $gestaoToken): bool => Hash::check($gestao->id . $gestao->cpf . $gestaoToken->created_at, $gestaoToken->token_gestao));
 
             $gestao = gestao::find($gestao_id);
 

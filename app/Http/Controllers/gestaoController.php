@@ -52,8 +52,7 @@ class gestaoController
             if (Hash::check($request->senha, $gestao->senha)) {
                 $gestao_token = new GestaoToken;
                 $gestao_token->gestao_id = $gestao->id;
-                $token = Str::random(60);
-                $gestao_token->token_gestao = Hash::make($token);
+                $gestao_token->token_gestao = Hash::make($gestao->id . $gestao->cpf . now());
                 $gestao_token->valido_ate = now()->addDays(7);
 
                 $gestao_token->save();
