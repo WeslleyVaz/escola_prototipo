@@ -3,6 +3,8 @@
 @section('title', 'Login Inspetoras')
 
 @section('content')
+    @vite('resources/js/login.js')
+
     <main class="auth-stage auth-stage-login">
         <header class="login-brand">
             <img class="auth-logo" src="{{ asset('sesi-logo.png') }}" alt="SESI" width="286" height="286">

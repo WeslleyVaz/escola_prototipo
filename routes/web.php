@@ -16,8 +16,8 @@ Route::view('/login-gestao', 'login-gestao')->name('login-gestao');
 Route::view('/dashboard-inspetoras', 'dashboard-inspetoras')->name('dashboard-inspetoras');
 Route::view('/dashboard-coordenacao', 'dashboard-coordenacao')->name('dashboard-coordenacao');
 
-Route::view('/alunos', 'alunos', ['isManagement' => false])->name('alunos');
-Route::view('/alunos-gestao', 'alunos', ['isManagement' => true])->name('alunos-gestao');
+Route::get('/alunos', [AlunoController::class, 'listar_alunos'])->defaults('isManagement', false)->name('alunos');
+Route::get('/alunos-gestao', [AlunoController::class, 'listar_alunos'])->defaults('isManagement', true)->name('alunos-gestao');
 
 Route::view('/ocorrencias', 'ocorrencias')->name('ocorrencias');
 

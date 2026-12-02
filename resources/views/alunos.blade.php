@@ -1,4 +1,4 @@
-@extends('layouts.auth')
+@extends('layouts.app')
 
 @section('title', $isManagement ? 'Alunos - Gestão' : 'Alunos')
 @section('page-heading', $isManagement ? 'Alunos - Gestão' : 'Alunos')
@@ -9,50 +9,59 @@
 @section('role-initial', $isManagement ? 'C' : 'A')
 
 @section('content')
-    @php
-        $students = [
-            ['pietro oliveira alves', '5543', '2ªA', 'Cristiano araujo oliveira', '+55 15 99222-8819'],
-            ['Gabriel Henrique Santos', '5821', '1ªA', 'Marcos Antônio Santos', '+55 15 98876-4321'],
-            ['João Pedro Oliveira', '5914', '3ªA', 'Ricardo Oliveira', '+55 15 99765-2143'],
-            ['Matheus Henrique Lima', '6148', '9ªA', 'Carlos Eduardo Lima', '+55 15 99654-3210'],
-            ['Rafael Augusto Costa', '6275', '8ªA', 'André Luiz Costa', '+55 15 98987-6543'],
-            ['Felipe Gabriel Martins', '6389', '7ªA', 'Juliana Martins', '+55 15 99821-3456'],
-            ['Enzo Miguel Ferreira', '6457', '6ªB', 'Roberto Ferreira', '+55 15 98734-2165'],
-            ['Gustavo Henrique Alves', '6523', '5ªA', 'Patrícia Alves', '+55 15 99678-5432'],
-            ['Gustavo alves henrique', '7234', '6ªA', 'pratica Alves', '+55 15 99678-5433'],
-        ];
-    @endphp
+    <section class="section-intro">
+        <h2>Alunos cadastrados</h2>
+        <p>Consulte as informações dos alunos e de seus responsáveis.</p>
+    </section>
 
-    <main class="students-page">
-    <header class="students-title">
-        <a class="students-brand" href="{{ route($isManagement ? 'dashboard-coordenacao' : 'dashboard-inspetoras') }}" aria-label="Voltar ao painel"><img src="{{ asset('sesi-logo.png') }}" alt="SESI" width="286" height="286"></a>
-        <i class="bi bi-people-fill" aria-hidden="true"></i>
-        <h2>{{ $isManagement ? 'ALUNOS - GESTÃO' : 'ALUNOS' }}</h2>
-    </header>
+    <section class="table-section" aria-labelledby="students-table-title">
+        <div class="section-heading-row">
+            <h2 id="students-table-title"><i class="bi bi-people" aria-hidden="true"></i> Lista de alunos</h2>
+            <span class="content-description">{{ $dados->count() }} {{ $dados->count() === 1 ? 'aluno' : 'alunos' }}</span>
+        </div>
 
-    <div class="table-responsive data-table-wrap">
-        <table class="table data-table students-table">
-            <thead>
-                <tr>
-                    <th>Nome:</th>
-                    <th>RM:</th>
-                    <th>Turma:</th>
-                    <th>Nome do responsável:</th>
-                    <th>Número responsável:</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($students as $student)
+        <div class="table-responsive data-table-wrap">
+            <table class="table data-table">
+                <thead>
                     <tr>
-                        <td>{{ $student[0] }}</td>
-                        <td>{{ $student[1] }}</td>
-                        <td>{{ $student[2] }}</td>
-                        <td>{{ $student[3] }}</td>
-                        <td>{{ $student[4] }}</td>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Responsável</th>
+                        <th scope="col">RM</th>
+                        <th scope="col">Turma</th>
+                        <th scope="col">Imagem</th>
+                        <th scope="col">Telefone do responsável</th>
+                        <th scope="col">Ações</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-</main>
+                </thead>
+                <tbody>
+                    @forelse ($dados as $d)
+                        <tr>
+                            <td><strong>{{ $d['nome'] }}</strong></td>
+                            <td>{{ $d['nome_responsavel'] }}</td>
+                            <td>{{ $d['rm'] }}</td>
+                            <td>{{ $d['turma'] }}</td>
+                            <td>
+                                @if (!empty($d['imagem']))
+                                    <img class="rounded-circle object-fit-cover" src="{{ Storage::url($d['imagem']) }}" alt="Foto de {{ $d['nome'] }}" width="44" height="44">
+                                @else
+                                    <span class="text-secondary">Sem imagem</span>
+                                @endif
+                            </td>
+                            <td>{{ $d['numero_responsavel'] }}</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="#" class="btn btn-outline-secondary btn-sm">Editar</a>
+                                    <button type="button" class="btn btn-soft-red btn-small" onclick="deletar_aluno({{ $d['id'] }})">Excluir</button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td class="text-center" colspan="7">Nenhum aluno cadastrado.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
 @endsection

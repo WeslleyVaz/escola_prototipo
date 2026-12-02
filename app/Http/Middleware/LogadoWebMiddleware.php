@@ -26,22 +26,23 @@ class LogadoWebMiddleware
                 ->where('token_inspetora', $token)
                 ->where('valido_ate', '>', Carbon::now())
                 ->first();
-            if ($token_inspetora) {
-                $inspetoras = Inspetoras::find($inspetoras_id);
-                $request->inspetoras = $inspetoras;
+            $inspetora = inspetoras::find($inspetoras_id);
+
+            if ($token_inspetora && $inspetora) {
+                $request->inspetora = $inspetora;
 
                 return $next($request);
 
             } else {
-                Cookie::forget('inspetora_token');
-                Cookie::forget('inspetoras_id');
+                Cookie::queue(Cookie::forget('inspetora_token'));
+                Cookie::queue(Cookie::forget('inspetoras_id'));
 
                 return redirect()->route('login-inspetoras');
             }
 
         } else {
-            Cookie::forget('inspetora_token');
-            Cookie::forget('inspetoras_id');
+            Cookie::queue(Cookie::forget('inspetora_token'));
+            Cookie::queue(Cookie::forget('inspetoras_id'));
 
             return redirect()->route('login-inspetoras');
         }

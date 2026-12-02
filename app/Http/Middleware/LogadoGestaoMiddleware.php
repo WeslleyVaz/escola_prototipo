@@ -8,7 +8,6 @@ use Carbon\Carbon;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\Response;
 
 class LogadoGestaoMiddleware
@@ -25,9 +24,9 @@ class LogadoGestaoMiddleware
 
         if ($gestao_id && $token_gestao) {
             $gestao_token = GestaoToken::where('gestao_id', $gestao_id)
+                ->where('token_gestao', $token_gestao)
                 ->where('valido_ate', '>', Carbon::now())
-                ->get()
-                ->first(fn (GestaoToken $gestaoToken): bool => Hash::check($gestao->id . $gestao->cpf . $gestaoToken->created_at, $gestaoToken->token_gestao));
+                ->first();
 
             $gestao = gestao::find($gestao_id);
 

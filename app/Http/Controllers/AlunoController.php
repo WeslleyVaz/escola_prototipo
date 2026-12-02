@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\aluno;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
@@ -43,6 +44,14 @@ class AlunoController
         
         return view('TabelaTeste');
 
+    }
+
+    public function listar_alunos(Request $request): View
+    {
+        return view('alunos', [
+            'isManagement' => $request->route('isManagement', false),
+            'dados' => aluno::all(),
+        ]);
     }
 
     public function TabelaTeste(Request $request){

@@ -1,8 +1,9 @@
 $(document).ready(function() {
-    $('#btnentrarinspetora').click(function() {
+    $('#login-inspetoras').on('submit', function(event) {
+        event.preventDefault();
 
-        var cpf = $('#cpf').val();
-        var senha = $('#senha').val();
+        var cpf = $('#cpf-inspetora').val();
+        var senha = $('#senha-inspetora').val();
 
         if(cpf === '' || senha === '') {
             Swal.fire({
@@ -26,19 +27,19 @@ $(document).ready(function() {
             url: '/api/login_inspetoras',
             type: 'POST',
             data: {
-                cpf: $('#cpf').val(),
-                senha: $("#senha").val()
+                cpf: $('#cpf-inspetora').val(),
+                senha: $("#senha-inspetora").val()
             },
             success: function(response) {
                 console.log(response);
                 if(response.erro === 'n') {
 
-                    $.cookie('inspetora_token', response.token, { expires: 7 });
-                    $.cookie('inspetoras_id', response.inspetora.id, { expires: 7 });
+                    $.cookie('inspetora_token', response.token, { expires: 7, path: '/' });
+                    $.cookie('inspetoras_id', response.inspetora.id, { expires: 7, path: '/' });
                     
 
                     Swal.fire({
-                        icon: 'sucess',
+                        icon: 'success',
                         title: 'Sucesso!',
                         text: 'Login realizado com sucesso'
                     });
