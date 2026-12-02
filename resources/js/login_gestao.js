@@ -34,8 +34,8 @@ $(document).ready(function() {
                 console.log(response);
                 if (response.erro == 'n') {
 
-                    $.cookie('token', response.token,{expires:7});
-                    $.cookie('gestao_id', response.gestao_id,{expires:7});
+                    $.cookie('token_gestao', response.token, { expires: 7, path: '/' });
+                    $.cookie('gestao_id', response.gestao.id, { expires: 7, path: '/' });
 
                     Swal.fire({
                         icon: 'success',

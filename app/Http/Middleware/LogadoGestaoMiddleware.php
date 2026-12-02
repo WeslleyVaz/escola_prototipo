@@ -2,12 +2,13 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Gestao;
+use App\Models\gestao;
 use App\Models\GestaoToken;
 use Carbon\Carbon;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\Response;
 
 class LogadoGestaoMiddleware
@@ -19,28 +20,26 @@ class LogadoGestaoMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $gestao_id = Cookie::get('gestao_id');
-        $token_gestao = Cookie::get('token_gestao');
+        $gestao_id = $request->cookie('gestao_id');
+        $token_gestao = $request->cookie('token_gestao');
 
         if ($gestao_id && $token_gestao) {
-            $gestaoToken = GestaoToken::where('gestao_id', $gestao_id)
-                ->where('token_gestao', $token_gestao)
+            $gestao_token = GestaoToken::where('gestao_id', $gestao_id)
                 ->where('valido_ate', '>', Carbon::now())
-                ->first();
+                ->get()
+                ->first(fn (GestaoToken $gestaoToken): bool => Hash::check($token_gestao, $gestaoToken->token_gestao));
 
-            if ($gestaoToken) {
-                $gestao = Gestao::find($gestao_id);
+            $gestao = gestao::find($gestao_id);
 
-                if ($gestao) {
-                    $request->gestao_id = $gestao;
+            if ($gestao_token && $gestao) {
+                $request->gestao = $gestao;
 
-                    return $next($request);
-                }
+                return $next($request);
             }
         }
 
-        Cookie::queue(Cookie::forget('token_gestao'));
         Cookie::queue(Cookie::forget('gestao_id'));
+        Cookie::queue(Cookie::forget('token_gestao'));
 
         return redirect()->route('login-gestao');
     }

@@ -43,20 +43,20 @@ class gestaoController
     {
         $request->validate([
             'cpf' => ['required'],
-            'senha' => ['required', 'string'],
+            'senha' => ['required'],
         ]);
 
         $gestao = gestao::where('cpf', '=', $request->cpf)->first();
         if ($gestao) {
 
             if (Hash::check($request->senha, $gestao->senha)) {
-                $gestaoToken = new GestaoToken;
-                $gestaoToken->gestao_id = $gestao->id;
-                $token = Str::random(64);
-                $gestaoToken->token_gestao = Hash::make($token);
-                $gestaoToken->valido_ate = now()->addDays(7);
+                $gestao_token = new GestaoToken;
+                $gestao_token->gestao_id = $gestao->id;
+                $token = Str::random(60);
+                $gestao_token->token_gestao = Hash::make($token);
+                $gestao_token->valido_ate = now()->addDays(7);
 
-                $gestaoToken->save();
+                $gestao_token->save();
 
                 return response()->json([
                     'message' => 'Login realizado com sucesso!',
@@ -64,8 +64,6 @@ class gestaoController
                     'gestao' => ['id' => $gestao->id],
                     'token' => $token,
                 ], 200);
-
-                
 
             } else {
                 return response()->json(['message' => 'Senha incorreta!', 'erro' => 's'], 200);
