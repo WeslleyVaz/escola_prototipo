@@ -6,7 +6,6 @@ use App\Models\gestao;
 use App\Models\GestaoToken;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class gestaoController
 {
@@ -31,7 +30,7 @@ class gestaoController
     }
 
     // todas gestão
-    public function listar_gestao(Request $resquest)
+    public function listar_gestao(Request $request)
     {
         $gestao = gestao::all();
 
@@ -61,7 +60,7 @@ class gestaoController
                     'message' => 'Login realizado com sucesso!',
                     'erro' => 'n',
                     'gestao' => ['id' => $gestao->id],
-                    'token' => $token,
+                    'token' => $gestao_token->token_gestao,
                 ], 200);
 
             } else {
