@@ -52,15 +52,6 @@
         <article class="chart-card">
             <h2>Ocorrências por mês</h2>
             <p>Quantidade de registros</p>
-            <div class="bar-chart" role="img" aria-label="Ocorrências por mês">
-                @foreach ($monthlyOccurrences as [$month, $value])
-                    <div class="bar-chart-column">
-                        <span class="bar-chart-value">{{ $value }}</span>
-                        <span class="bar-chart-bar" style="height: {{ $value }}%"></span>
-                        <span class="bar-chart-label">{{ $month }}</span>
-                    </div>
-                @endforeach
-            </div>
         </article>
 
         <article class="quick-actions-card">
