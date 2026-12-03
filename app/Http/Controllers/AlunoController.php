@@ -46,17 +46,20 @@ class AlunoController
 
     }
 
-    public function listar_alunos(Request $request): View
-    {
-        return view('alunos', [
-            'isManagement' => $request->route('isManagement', false),
-            'dados' => aluno::all(),
-        ]);
+    
+    public function listar_alunos(Request $request){
+            $dados_alunos = Aluno::all();
+            $isManagement = (bool) $request->route('isManagement', false);
+
+            return view('alunos', [
+                'dados' => $dados_alunos,
+                'isManagement' => $isManagement,
+            ]);
     }
 
-    public function TabelaTeste(Request $request){
-        $dados_alunos = Aluno::all();
-        return view('TabelaTeste')->with('dados',$dados_alunos);
+    //public function TabelaTeste(Request $request){
+       // $dados_alunos = Aluno::all();
+      //  return view('TabelaTeste')->with('dados',$dados_alunos);
 
-    }
+  //  }
 }
