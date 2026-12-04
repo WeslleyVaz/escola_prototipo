@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/js/cadastro_funcionario.js',
                 'resources/js/login_gestao.js',
                 'resources/js/RegistroOcorrenciasInspetoras.js',
+                'resources/js/cadastro_alunos.js',
             ],
             refresh: true,
             fonts: [
