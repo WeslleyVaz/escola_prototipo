@@ -62,4 +62,28 @@ class AlunoController
       //  return view('TabelaTeste')->with('dados',$dados_alunos);
 
   //  }
-}
+
+    public function deletar_aluno(Request $request)
+{
+    $request->validate([
+        'aluno_id' => 'required|integer|exists:aluno,id',
+    ]);
+
+    try {
+        $aluno = Aluno::findOrFail($request->aluno_id);
+        $aluno->delete();
+
+        return response()->json([
+            'message' => 'Aluno deletado com sucesso!',
+            'erro' => 'n'
+        ], 200);
+
+    } catch (\Throwable $th) {
+        return response()->json([
+            'message' => 'Erro ao deletar aluno!',
+            'erro' => 's',
+            'msg_erro' => $th->getMessage()
+        ], 500);
+    }
+    }
+}   

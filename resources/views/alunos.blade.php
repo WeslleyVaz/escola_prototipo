@@ -8,6 +8,7 @@
 @section('role-label', $isManagement ? 'Coordenação' : 'Inspetora Escolar')
 @section('role-initial', $isManagement ? 'C' : 'A')
 
+
 @section('content')
     <section class="section-intro">
         <h2>Alunos cadastrados</h2>
@@ -51,7 +52,12 @@
                             <td>
                                 <div class="d-flex flex-wrap gap-2">
                                     <a href="#" class="btn btn-outline-secondary btn-sm">Editar</a>
-                                    <button type="button" class="btn btn-soft-red btn-small" onclick="deletar_aluno({{ $d['id'] }})">Excluir</button>
+                                    <button
+    type="button"
+    class="btn btn-soft-red btn-small btn-deletar-aluno"
+    data-aluno-id="{{ $d['id'] }}">
+    Excluir
+</button>
                                 </div>
                             </td>
                         </tr>
@@ -64,4 +70,5 @@
             </table>
         </div>
     </section>
+     @vite(['resources/js/DeletarAluno.js'])
 @endsection

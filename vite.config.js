@@ -14,6 +14,7 @@ export default defineConfig({
                 'resources/js/login_gestao.js',
                 'resources/js/RegistroOcorrenciasInspetoras.js',
                 'resources/js/cadastro_alunos.js',
+                'resources/js/DeletarAluno.js',
             ],
             refresh: true,
             fonts: [
