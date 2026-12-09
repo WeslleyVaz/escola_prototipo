@@ -11,9 +11,10 @@ $(document).ready(function() {
 
             return false;
     }
-
+    
         const token_gestao = $.cookie('token_gestao');
         const gestao_id = $.cookie('gestao_id');
+
         if($('#token_gestao').val() == "" || $('#gestao_id').val() == "") {
             Swal.fire({
                 icon: 'error',
@@ -60,7 +61,8 @@ $(document).ready(function() {
                         text: 'mensagem de sucesso',
                     })
                 }
-                console.log("boa foi");
+            console.log(response);
+            console.log(response.msg_erro);
             },
             error: function(response) {
                 Swal.fire({
@@ -68,6 +70,7 @@ $(document).ready(function() {
                     title: 'Error',
                     text: 'Ocorreu um erro ao salvar o aluno.',
                 });
+                console.log("cheguei aqui também");
             }
         });
 

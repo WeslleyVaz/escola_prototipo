@@ -32,11 +32,11 @@
         </div>
         <div class="col-md-6">
         <label for="imagem" class="form-label">imagem</label>
-        <input class="form-control form-control-sm" type="file" id="imagem" name=imagem>
+        <input class="form-control form-control-sm" type="file" id="imagem" name="imagem">
         </div>
         <div class="col-md-6">
             <label for="numero_responsavel" class="form-label">Numero do responsavel</label>
-            <input type="text" class="form-control" id="numero_responsavel" name="numero_responsavel" inputmode="numeric" maxlength="15" required>
+            <input type="text" class="form-control" id="numero_responsavel" name="numero_responsavel" inputmode="numeric" maxlength="30" required>
         </div>
         <div class="col-12">
             <button type="button" class="btn btn-sesi" id="SalvarAluno">Salvar aluno(a)</button>
@@ -46,6 +46,16 @@
         <div class="form-field">
        
         </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- jQuery Cookie -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+
         
     </form>
 

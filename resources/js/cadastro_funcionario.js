@@ -54,7 +54,7 @@ $(document).ready(function() {
             success: function (response) {
                 if(response.erro == 'n'){
                     Swal.fire({
-                        icon: 'sucess',
+                        icon: 'success',
                         title: 'sucesso',
                         text: 'mensagem de sucesso',
                     })

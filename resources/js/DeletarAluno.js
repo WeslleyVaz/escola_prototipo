@@ -1,9 +1,9 @@
 $(document).ready(function() {
     $('.btn-deletar-aluno').click(function() {
-        const aluno_id = $(this).data('id');
+        $('#aluno_id').val($(this).data('aluno-id'));
         const token_gestao = $.cookie('token_gestao');
         const gestao_id = $.cookie('gestao_id');
-        if($('#tokenGestao').val() == " " || $('#gestao_id').val() == " ") {
+        if(!token_gestao || !gestao_id) {
             Swal.fire({
                 icon: 'error',
                 title: 'sessão expirada',
@@ -11,21 +11,19 @@ $(document).ready(function() {
             });
             return;
         }
-        console.log(aluno_id);
-
         $.ajax({
             type: "DELETE",
             url: "../api/deletar_aluno",
             data: {
-                aluno_id: $('#id_aluno').val(),
-                token_gestao: $('#token_gestao').val(),
-                gestao_id: $('#gestao_id').val()
+                aluno_id: $('#aluno_id').val(),
+                token_gestao: token_gestao,
+                gestao_id: gestao_id
             },
             dataType: "json",
         success: function (response) {
             if(response.erro == 'n'){
                 Swal.fire({
-                    icon: 'sucess',
+                    icon: 'success',
                     title: 'sucesso',
                     text: 'mensagem de sucesso',
                 })

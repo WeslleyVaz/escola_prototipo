@@ -36,6 +36,8 @@ Route::get('/listar_inspetoras', [inspetoraController::class, 'listar_inspetoras
 // alunos
 Route::post('/salvar_aluno', [AlunoController::class, 'salvar_aluno']);
 Route::delete('/deletar_aluno', [AlunoController::class, 'deletar_aluno']);
+Route::put('/alterar_aluno', [AlunoController::class, 'alterar_aluno']);
+Route::get('/listar_alunos', [AlunoController::class, 'listar_alunos']);
 
 // gestao
 Route::post('/salvar_gestao', [gestaoController::class, 'salvar_gestao']);

@@ -13,15 +13,19 @@ class AlunoController
     public function salvar_aluno(Request $request)
     {
         $request->validate([
-            'nome' => 'required|string|max:100|unique:aluno,nome',
-            'nome_responsavel' => 'required|string|max:100',
+            'nome' => 'required|string|max:255|unique:aluno,nome',
+            'nome_responsavel' => 'required|string|max:255',
             'rm' => 'required|string|max:10|unique:aluno,rm',
             'turma' => 'required|string|max:10',
-            'numero_responsavel' => 'required|string|max:20',
+            'numero_responsavel' => 'required|string|max:30',
+            'imagem' => 'nullable|image|max:100000000',
         ]);
 
         try {
             $aluno = new aluno;
+            if ($request->hasFile('imagem')) {
+                $aluno->imagem = $request->file('imagem')->store('imagens', 'public');
+            }
             $aluno->nome = $request->nome;
             $aluno->nome_responsavel = $request->nome_responsavel;
             $aluno->rm = $request->rm;
@@ -85,5 +89,39 @@ class AlunoController
             'msg_erro' => $th->getMessage()
         ], 500);
     }
+    }
+
+    
+    public function editar_aluno(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:aluno,id',
+            'nome' => 'required|string|max:255',
+            'nome_responsavel' => 'required|string|max:255',
+            'rm' => 'required|string|max:10',
+            'turma' => 'required|string|max:10',
+            'numero_responsavel' => 'required|string|max:30',
+            'imagem' => 'nullable|image|max:100000000',
+        ]);
+
+        try {
+            $aluno = Aluno::findOrFail($request->id);
+
+            if ($request->hasFile('imagem')) {
+                $aluno->imagem = $request->file('imagem')->store('imagens', 'public');
+            }
+
+            $aluno->nome = $request->nome;
+            $aluno->nome_responsavel = $request->nome_responsavel;
+            $aluno->rm = $request->rm;
+            $aluno->turma = $request->turma;
+            $aluno->numero_responsavel = $request->numero_responsavel;
+
+            $aluno->save();
+
+            return response()->json(['message' => 'Aluno atualizado com sucesso!', 'erro' => 'n'], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['message' => 'Erro ao atualizar aluno!', 'erro' => 's', 'msg_erro' => $th->getMessage()], 200);
+        }
     }
 }   

@@ -8,6 +8,7 @@ use App\Http\Middleware\LogadoWebMiddleware;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlunoController;
 use App\Http\Controllers\cadastro_alunos;
+use App\Http\Controllers\editar_alunos;
 
 Route::view('/', 'inicio')->name('inicio');
 
@@ -50,3 +51,6 @@ Route::get('/TabelaTeste', [AlunoController::class, 'TabelaTeste'])->middleware(
 
 //salvar aluno//
 Route::get('/salvar_aluno', [cadastro_alunos::class, 'index'])->middleware(LogadoGestaoMiddleware::class);
+
+//editar aluno//
+Route::get('/editar_aluno', [editar_alunos::class, 'editar_aluno'])->middleware(LogadoGestaoMiddleware::class);

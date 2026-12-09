@@ -16,6 +16,7 @@
     </section>
 
     <section class="table-section" aria-labelledby="students-table-title">
+        <input type="hidden" id="aluno_id">
         <div class="section-heading-row">
             <h2 id="students-table-title"><i class="bi bi-people" aria-hidden="true"></i> Lista de alunos</h2>
             <span class="content-description">{{ $dados->count() }} {{ $dados->count() === 1 ? 'aluno' : 'alunos' }}</span>
@@ -69,6 +70,7 @@
                 </tbody>
             </table>
         </div>
+
     </section>
      @vite(['resources/js/DeletarAluno.js'])
 @endsection
