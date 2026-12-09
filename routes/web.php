@@ -53,4 +53,4 @@ Route::get('/TabelaTeste', [AlunoController::class, 'TabelaTeste'])->middleware(
 Route::get('/salvar_aluno', [cadastro_alunos::class, 'index'])->middleware(LogadoGestaoMiddleware::class);
 
 //editar aluno//
-Route::get('/editar_aluno', [editar_alunos::class, 'editar_aluno'])->middleware(LogadoGestaoMiddleware::class);
+Route::get('/EditarAluno/{id}', [editar_alunos::class, 'pagina_editar_aluno'])->middleware(LogadoGestaoMiddleware::class);

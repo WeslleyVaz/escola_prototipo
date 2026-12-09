@@ -13,6 +13,9 @@
         <p>Preencha os dados para atualizar o aluno(a).</p>
     </section>
 
+    <input type="hidden" id="aluno_id" value="{{ $id }}">
+    
+
     <form id="form-editar-aluno" class="row g-3" novalidate>
         <div class="col-md-6">
             <label for="nome" class="form-label">Nome completo</label>

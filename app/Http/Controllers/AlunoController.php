@@ -124,4 +124,5 @@ class AlunoController
             return response()->json(['message' => 'Erro ao atualizar aluno!', 'erro' => 's', 'msg_erro' => $th->getMessage()], 200);
         }
     }
+
 }   

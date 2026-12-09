@@ -52,13 +52,8 @@
                             <td>{{ $d['numero_responsavel'] }}</td>
                             <td>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a href="#" class="btn btn-outline-secondary btn-sm">Editar</a>
-                                    <button
-    type="button"
-    class="btn btn-soft-red btn-small btn-deletar-aluno"
-    data-aluno-id="{{ $d['id'] }}">
-    Excluir
-</button>
+                                    <a href="{{ url('/EditarAluno/' . $d['id']) }}"class="btn btn-outline-secondary btn-sm">Editar</a>
+                                    <button type="button" class="btn btn-soft-red btn-small btn-deletar-aluno" data-aluno-id="{{ $d['id'] }}">Excluir</button>
                                 </div>
                             </td>
                         </tr>
@@ -73,4 +68,5 @@
 
     </section>
      @vite(['resources/js/DeletarAluno.js'])
+     @vite(['resources/js/editar_alunos.js'])
 @endsection

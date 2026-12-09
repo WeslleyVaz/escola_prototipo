@@ -37,6 +37,7 @@ $(document).ready(function() {
         if (file) {
             formData.append("imagem", file);
         }
+        formData.append("id", $("#aluno_id").val());
         formData.append("nome", $("#nome").val());
         formData.append("nome_responsavel", $("#nome_responsavel").val());
         formData.append("rm", $("#rm").val());
@@ -46,7 +47,7 @@ $(document).ready(function() {
         formData.append("token_gestao", token_gestao);
 
         $.ajax({
-            type: "put",
+            type: "PUT",
             url: "../api/editar_aluno",
             data: formData,
             processData: false,
@@ -65,7 +66,7 @@ $(document).ready(function() {
                 Swal.fire({
                     icon: 'error',
                     title: 'Erro',
-                    text: 'mensagem de erro'
+                    text: JSON.stringify(response.responseJSON.msg_erros)
                 });
             }
         });
